@@ -1,0 +1,80 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4 text-center">📕 Resume Analyzer (ATS Style)</h2>
+
+    <!-- ===================== -->
+    <!-- RESUME INPUT -->
+    <!-- ===================== -->
+    <div class="card shadow p-4 mb-4">
+        <h4>Paste Your Resume</h4>
+
+        <form method="POST" action="{% url 'add_resume' %}">
+            {% csrf_token %}
+
+            <textarea class="form-control mb-3"
+                      name="content"
+                      rows="6"
+                      placeholder="Paste your full resume content here..."
+                      required></textarea>
+
+            <button class="btn btn-dark w-100">
+                Analyze Resume
+            </button>
+        </form>
+    </div>
+
+    <!-- ===================== -->
+    <!-- RESULT -->
+    <!-- ===================== -->
+    <div class="card shadow p-4">
+
+        <h4 class="text-center">📊 Resume Analysis</h4>
+
+        {% if score > 0 %}
+
+            <!-- SCORE -->
+            <h2 class="text-center mt-3">{{ score }}/100</h2>
+
+            <!-- LEVEL -->
+            <h4 class="text-center mt-2">{{ level }}</h4>
+
+            <hr>
+
+            <!-- FEEDBACK -->
+            <h5>📌 Suggestions to Improve:</h5>
+
+            <ul class="mt-3">
+                {% for item in feedback %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+
+            <hr>
+
+            <!-- STATUS MESSAGE -->
+            {% if score < 40 %}
+                <div class="alert alert-danger text-center">
+                    🚨 Your resume is weak. Improve sections, skills, and projects.
+                </div>
+            {% elif score < 70 %}
+                <div class="alert alert-warning text-center">
+                    ⚠️ Your resume is average. Add strong projects and keywords.
+                </div>
+            {% else %}
+                <div class="alert alert-success text-center">
+                    🔥 Your resume is strong and ATS-friendly!
+                </div>
+            {% endif %}
+
+        {% else %}
+            <p class="text-center">No resume analyzed yet.</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

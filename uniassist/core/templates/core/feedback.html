@@ -1,0 +1,74 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4 text-center">📒 Mess Feedback Analyzer</h2>
+
+    <!-- ===================== -->
+    <!-- ADD FEEDBACK FORM -->
+    <!-- ===================== -->
+    <div class="card shadow p-4 mb-4">
+        <h4>Submit Feedback</h4>
+
+        <form method="POST" action="/add-feedback/">
+            {% csrf_token %}
+
+            <input class="form-control mb-3"
+                   type="number"
+                   name="rating"
+                   min="1"
+                   max="5"
+                   placeholder="Rating (1-5)"
+                   required>
+
+            <textarea class="form-control mb-3"
+                      name="comment"
+                      rows="4"
+                      placeholder="Write your feedback..."
+                      required></textarea>
+
+            <button class="btn btn-info w-100">
+                Submit Feedback
+            </button>
+        </form>
+    </div>
+
+    <!-- ===================== -->
+    <!-- ANALYSIS RESULT -->
+    <!-- ===================== -->
+    <div class="card shadow p-4">
+
+        <h4>📊 Feedback Insights</h4>
+
+        {% if data.avg > 0 %}
+
+            <p><strong>Average Rating:</strong> {{ data.avg }}/5</p>
+
+            <p><strong>Status:</strong> {{ data.msg }}</p>
+
+            <hr>
+
+            {% if data.avg < 2 %}
+                <div class="alert alert-danger">
+                    🚨 Service quality is very poor. Immediate improvement needed.
+                </div>
+            {% elif data.avg < 4 %}
+                <div class="alert alert-warning">
+                    ⚠️ Service is average. Needs improvement.
+                </div>
+            {% else %}
+                <div class="alert alert-success">
+                    🔥 Service is good. Keep maintaining quality.
+                </div>
+            {% endif %}
+
+        {% else %}
+            <p>No feedback data yet.</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

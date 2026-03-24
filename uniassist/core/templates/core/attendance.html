@@ -1,0 +1,113 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<div class="container mt-4 fade-in">
+
+    <h2 class="mb-4 text-center">📗 Attendance Tracker</h2>
+
+    <!-- ===================== -->
+    <!-- ADD ATTENDANCE -->
+    <!-- ===================== -->
+    <div class="card shadow p-4 mb-4">
+
+        <h5 class="mb-3">Add Attendance</h5>
+
+        <form method="POST" action="{% url 'add_attendance' %}">
+            {% csrf_token %}
+
+            <!-- SUBJECT DROPDOWN -->
+            <select name="subject" class="form-control mb-3" required>
+                <option value="">Select Subject</option>
+                {% for s in subjects_list %}
+                    <option value="{{ s.id }}">{{ s.name }}</option>
+                {% empty %}
+                    <option disabled>No subjects available</option>
+                {% endfor %}
+            </select>
+
+            <!-- ATTENDED -->
+            <input class="form-control mb-3"
+                   type="number"
+                   name="attended"
+                   placeholder="Classes Attended"
+                   required>
+
+            <!-- TOTAL -->
+            <input class="form-control mb-3"
+                   type="number"
+                   name="total"
+                   placeholder="Total Classes"
+                   required>
+
+            <button class="btn btn-success w-100">
+                Add Attendance
+            </button>
+        </form>
+    </div>
+
+    <!-- ===================== -->
+    <!-- ATTENDANCE DATA -->
+    <!-- ===================== -->
+    <div class="card shadow p-4 mb-4">
+
+        <h5>📊 Your Attendance</h5>
+
+        {% if data %}
+            {% for item in data %}
+                <div class="mb-2">
+                    <strong>{{ item.subject }}</strong> — {{ item.percent }}%
+
+                    {% if item.percent < 75 %}
+                        <span class="text-danger">⚠️ Low</span>
+                    {% else %}
+                        <span class="text-success">✅ Good</span>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>No attendance data yet.</p>
+        {% endif %}
+
+    </div>
+
+    <!-- ===================== -->
+    <!-- CHART -->
+    <!-- ===================== -->
+    <div class="card shadow p-4">
+        <h5>📊 Attendance Chart</h5>
+        <canvas id="attendanceChart"></canvas>
+    </div>
+
+</div>
+
+<!-- ===================== -->
+<!-- CHART SCRIPT -->
+<!-- ===================== -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    if (typeof Chart === "undefined") return;
+
+    const ctx = document.getElementById('attendanceChart');
+    if (!ctx) return;
+
+    const subjects = JSON.parse('{{ subjects|default:"[]"|escapejs }}');
+    const percentages = JSON.parse('{{ percentages|default:"[]"|escapejs }}');
+
+    if (subjects.length === 0) return;
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: subjects,
+            datasets: [{
+                label: 'Attendance %',
+                data: percentages
+            }]
+        }
+    });
+
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<div class="fade-in">
+
+    <h2 class="text-center mb-4">📊 Welcome to UniAssist</h2>
+
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="card p-4 text-center">
+                <h4>📘 Study</h4>
+                <p>Track your learning and growth</p>
+                <a href="/study/" class="btn btn-primary">Open</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 text-center">
+                <h4>📗 Attendance</h4>
+                <p>Monitor attendance risk</p>
+                <a href="/attendance/" class="btn btn-success">Open</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 text-center">
+                <h4>📙 Habits</h4>
+                <p>Build discipline daily</p>
+                <a href="/habit/" class="btn btn-warning">Open</a>
+            </div>
+        </div>
+
+        <div class="col-md-4 mt-3">
+            <div class="card p-4 text-center">
+                <h4>📕 Resume</h4>
+                <p>Analyze your resume (ATS)</p>
+                <a href="/resume/" class="btn btn-dark">Open</a>
+            </div>
+        </div>
+
+        <div class="col-md-4 mt-3">
+            <div class="card p-4 text-center">
+                <h4>📒 Feedback</h4>
+                <p>Give and analyze feedback</p>
+                <a href="/feedback/" class="btn btn-info">Open</a>
+            </div>
+        </div>
+
+        <div class="col-md-4 mt-3">
+            <div class="card p-4 text-center">
+                <h4>🧠 AI Insights</h4>
+                <p>Get smart recommendations</p>
+                <a href="/insights/" class="btn btn-danger">Open</a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

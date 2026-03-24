@@ -1,0 +1,60 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4 text-center">📙 Habit Tracker</h2>
+
+    <div class="card shadow p-4 mb-4">
+        <form method="POST" action="{% url 'add_habit' %}">
+            {% csrf_token %}
+            <input class="form-control mb-3" name="name" placeholder="Habit" required>
+
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" name="completed">
+                <label class="form-check-label">Completed</label>
+            </div>
+
+            <button class="btn btn-warning w-100">Add Habit</button>
+        </form>
+    </div>
+
+    <div class="card shadow p-4 mb-4">
+        <p><strong>Consistency:</strong> {{ data.rate|default:"0" }}%</p>
+        <p>{{ data.message|default:"No data yet." }}</p>
+    </div>
+
+    <div class="card shadow p-4">
+        <canvas id="habitChart"></canvas>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    if (typeof Chart === "undefined") return;
+
+    const ctx = document.getElementById('habitChart');
+    if (!ctx) return;
+
+    const dates = JSON.parse('{{ dates|default:"[]"|escapejs }}');
+    const status = JSON.parse('{{ status|default:"[]"|escapejs }}');
+
+    if (dates.length === 0) return;
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: dates,
+            datasets: [{
+                label: 'Habit',
+                data: status
+            }]
+        }
+    });
+
+});
+</script>
+
+{% endblock %}

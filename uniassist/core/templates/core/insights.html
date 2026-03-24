@@ -1,0 +1,87 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<div class="container mt-4 fade-in">
+
+    <h2 class="text-center mb-4">🧠 AI Insights</h2>
+
+    <!-- MAIN RESULT -->
+    <div class="card p-4 text-center mb-4">
+        <h3>{{ result }}</h3>
+        <p><strong>Confidence:</strong> {{ prob }}</p>
+    </div>
+
+    <!-- GRID START -->
+    <div class="row">
+
+        <!-- LEFT SIDE -->
+        <div class="col-md-6">
+
+            <!-- Reasons -->
+            <div class="card p-4 mb-4">
+                <h5>📌 Why this prediction?</h5>
+                <ul>
+                    {% for r in reasons %}
+                        <li>{{ r }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <!-- Study -->
+            <div class="card p-4 mb-4">
+                <h5>📘 Study</h5>
+                <p><strong>Avg:</strong> {{ study.avg }}</p>
+                <p>{{ study.message }}</p>
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="col-md-6">
+
+            <!-- Attendance -->
+            <div class="card p-4 mb-4">
+                <h5>📗 Attendance</h5>
+
+                {% for a in attendance %}
+                    <p>{{ a.subject }}: {{ a.percent }}%</p>
+                {% endfor %}
+
+            </div>
+
+            <!-- Habit -->
+            <div class="card p-4 mb-4">
+                <h5>📙 Habit</h5>
+                <p><strong>Consistency:</strong> {{ habit.rate }}%</p>
+                <p>{{ habit.message }}</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RECOMMENDATIONS -->
+    <div class="card p-4 mt-3">
+        <h5>📢 Smart Recommendations</h5>
+
+        <ul>
+            {% if study.avg < 2 %}
+                <li>📘 Increase study time</li>
+            {% endif %}
+
+            {% if habit.rate < 50 %}
+                <li>📙 Build consistent habits</li>
+            {% endif %}
+
+            {% for a in attendance %}
+                {% if a.percent < 75 %}
+                    <li>📗 Improve attendance in {{ a.subject }}</li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+
+    </div>
+
+</div>
+
+{% endblock %}

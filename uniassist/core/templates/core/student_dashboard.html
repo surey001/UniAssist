@@ -1,0 +1,93 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<style>
+    .card {
+        border-radius: 18px;
+        transition: 0.3s ease;
+        border: none;
+    }
+
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0px 10px 25px rgba(0,0,0,0.12);
+    }
+
+    .card h4 {
+        font-weight: 600;
+    }
+
+    .card p {
+        color: #6c757d;
+        font-size: 14px;
+    }
+
+    .fade-in {
+        animation: fadeIn 0.6s ease-in;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(15px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+
+<div class="fade-in">
+
+    <h2 class="text-center mb-4">🎓 Welcome, {{ request.user.username }}</h2>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card p-4 text-center shadow-sm">
+                <h4>📘 Study</h4>
+                <p>Track your learning and growth</p>
+                <a href="/study/" class="btn btn-primary w-100">Open</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 text-center shadow-sm">
+                <h4>📗 Attendance</h4>
+                <p>Monitor attendance risk</p>
+                <a href="/attendance/" class="btn btn-success w-100">Open</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 text-center shadow-sm">
+                <h4>📙 Habits</h4>
+                <p>Build discipline daily</p>
+                <a href="/habit/" class="btn btn-warning w-100">Open</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 text-center shadow-sm">
+                <h4>📕 Resume</h4>
+                <p>Analyze your resume (ATS)</p>
+                <a href="/resume/" class="btn btn-dark w-100">Open</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 text-center shadow-sm">
+                <h4>📒 Feedback</h4>
+                <p>Give and analyze feedback</p>
+                <a href="/feedback/" class="btn btn-info w-100">Open</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-4 text-center shadow-sm">
+                <h4>🧠 AI Insights</h4>
+                <p>Get smart recommendations</p>
+                <a href="/insights/" class="btn btn-danger w-100">Open</a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

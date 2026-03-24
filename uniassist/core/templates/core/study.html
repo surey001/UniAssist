@@ -1,0 +1,65 @@
+{% extends 'core/base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4 text-center">📘 Study Pattern Analyzer</h2>
+
+    <div class="card shadow p-4 mb-4">
+        <h4>Add Study Entry</h4>
+
+        <form method="POST" action="{% url 'add_study' %}">
+            {% csrf_token %}
+            <input class="form-control mb-3" name="subject" placeholder="Subject" required>
+            <input class="form-control mb-3" type="number" step="0.5" name="hours" placeholder="Hours Studied" required>
+            <button class="btn btn-primary w-100">Add Entry</button>
+        </form>
+    </div>
+
+    <div class="card shadow p-4 mb-4">
+        <h4>📊 Study Insights</h4>
+
+        <p><strong>Average:</strong> {{ data.avg|default:"0" }} hrs/day</p>
+        <p><strong>Trend:</strong> {{ data.trend|default:"Stable" }}</p>
+        <p>{{ data.message|default:"No data yet." }}</p>
+    </div>
+
+    <div class="card shadow p-4">
+        <h4>📈 Study Trend</h4>
+        <canvas id="studyChart"></canvas>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    if (typeof Chart === "undefined") {
+        console.error("Chart.js not loaded");
+        return;
+    }
+
+    const ctx = document.getElementById('studyChart');
+    if (!ctx) return;
+
+    const dates = JSON.parse('{{ dates|default:"[]"|escapejs }}');
+    const hours = JSON.parse('{{ hours|default:"[]"|escapejs }}');
+
+    if (dates.length === 0) return;
+
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: dates,
+            datasets: [{
+                label: 'Study Hours',
+                data: hours,
+                borderWidth: 2
+            }]
+        }
+    });
+
+});
+</script>
+
+{% endblock %}
